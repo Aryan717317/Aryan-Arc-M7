@@ -1,0 +1,28 @@
+#pixel{
+ position:fixed;z-index:10;left:0;top:0;height:clamp(64px,10svh,96px);aspect-ratio:4/5;
+ border-radius:32%;touch-action:none;user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+ cursor:grab;will-change:transform;transition:none;--gap:max(9px,env(safe-area-inset-bottom));
+ margin-bottom:var(--gap)
+}
+#pixel canvas{width:100%;height:100%;display:block;pointer-events:none;transform-origin:50% 25%;
+ filter:drop-shadow(0 2px 2px #000b)}
+#pixel::before{content:'';position:absolute;background:radial-gradient(ellipse,#66eaff60,transparent 70%);
+ bottom:-5%;left:2%;width:96%;height:12%;opacity:var(--ground,1)}
+#pixel[data-state=held]{cursor:grabbing}
+#pixel[data-state=held] canvas,#pixel[data-state=boost] canvas{filter:drop-shadow(0 0 5px #3de9ffac)}
+#pixel::after{
+ position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+ font:600 10px/1.3 var(--mono);background:#090714;color:#e5ffff;border:1px solid #81d9e8;
+ padding:4px 6px;white-space:nowrap;pointer-events:none;box-shadow:2px 2px #171530
+}
+#pixel[data-edge=left]::after{left:0;transform:none}
+#pixel[data-edge=right]::after{left:auto;right:0;transform:none}
+@media(hover:hover){
+ #pixel[data-ground]:hover::after{content:"Tap or drag"}
+}
+#pixel[data-ground]:focus-visible::after{content:"Arrows · P to pause"}
+#pixel[data-paused]:focus-visible::after{content:"P to resume"}
+@media(max-width:640px),(max-height:570px){
+ #pixel{height:clamp(54px,8.3svh,68px);--gap:max(5px,env(safe-area-inset-bottom))}
+}

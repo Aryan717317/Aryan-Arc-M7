@@ -1,0 +1,123 @@
+/* The glass and its illustration travel together. Pagination stays on the table. */
+.scene .work.arc-deck{
+  --deck-height:min(59svh,47vw);
+  --arrow-size:clamp(38px,5.8svh,56px);
+  width:42%;right:5.4%;left:auto;top:51%;
+  transform:translateY(calc(-50% + (1 - var(--show))*14%))
+}
+.arc-deck .deck-track{
+  height:var(--deck-height);position:relative;perspective:1150px;
+  isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none
+}
+.arc-deck .deck-track::before{
+  content:'';position:absolute;inset:-15% -10% 0 16%;pointer-events:none;
+  background:radial-gradient(ellipse closest-side, currentColor, transparent);
+  color:var(--accent);transition:color .55s;opacity:.26;transform:rotate(28deg)
+}
+.arc-deck .deck-face{
+  position:absolute;inset:0;overflow:hidden;container-type:size;
+  border-radius:min(3.7svh,2.3vw);border:1px solid #dcf6ff52;
+  background:
+    linear-gradient(135deg,#eefaff16,#eaf6ff03 38%,#00070f40 76%,#deedff0d),
+    radial-gradient(ellipse at 97% 0%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 60%),
+    #06101e91;
+  backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 #ffffff4f,inset 1px 0 0 #effaff12,inset 0 -1px 0 #b0eeff21,0 26px 58px -22px #000a;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:min(2.85vw,4.55svh);transform-origin:center;backface-visibility:hidden
+}
+.arc-deck .deck-face[aria-hidden=true]{pointer-events:none}
+.arc-deck .deck-face::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 25%,#e3fdff14 45%,#ffffff24 49%,transparent 63%);
+  transform:translateX(-101%);animation:deck-flare .95s cubic-bezier(.17,.55,.26,.99) .05s both
+}
+@keyframes deck-flare{to{transform:translateX(101%)}}
+.arc-deck .deck-head,.arc-deck .deck-head span,.arc-deck .deck-tech,.arc-deck .deck-tech span{
+  display:flex;align-items:center;gap:1em
+}
+.arc-deck .deck-head{
+  justify-content:space-between;color:#f0fbff;text-transform:uppercase;
+  font:500 clamp(.74rem,min(3cqw,4.15cqh),1.18rem)/1.2 var(--mono);letter-spacing:.13em
+}
+.arc-deck .deck-head span:first-child::before{
+  content:'';width:1.9em;height:2px;background:var(--accent);box-shadow:0 0 12px var(--accent)
+}
+.arc-deck .deck-head span:last-child{gap:.62em;color:var(--accent);letter-spacing:.08em}
+.arc-deck .deck-head i{width:1px;height:1.1em;transform:rotate(24deg);background:#d9faff8a}
+.arc-deck .deck-title{height:30cqh;position:relative;display:flex;align-items:center}
+.arc-deck .deck-diagram{
+  position:absolute;right:-1.8%;width:min(31cqw,40cqh);top:50%;transform:translateY(-50%);
+  color:var(--accent);filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 52%,transparent))
+}
+.arc-deck .deck-face h2{
+  font-size:min(22cqw,28cqh);line-height:1.03;margin:0;letter-spacing:-.025em;
+  white-space:nowrap;position:relative
+}
+.arc-deck .deck-face[data-slide="1"] h2{font-size:min(10.5cqw,13.8cqh)}
+.arc-deck .deck-face[data-slide="2"] h2,.arc-deck .deck-face[data-slide="3"] h2{font-size:min(16cqw,22cqh)}
+.arc-deck .deck-face p{
+  font:500 clamp(.875rem,min(4cqw,5.7cqh),1.64rem)/1.36 Instrument,sans-serif;
+  text-wrap:pretty;color:#e1eff8;max-width:40ch
+}
+.arc-deck .deck-tech{
+  font:500 clamp(.71rem,min(2.95cqw,3.85cqh),1.19rem)/1.25 var(--mono);
+  letter-spacing:.015em;color:#cddfe9
+}
+.arc-deck .deck-tech span+span::before{content:'/';color:var(--accent)}
+.arc-deck .deck-face .links{
+  font:600 clamp(.76rem,min(3.22cqw,4.39cqh),1.32rem)/1.2 Instrument,sans-serif;gap:1.65em
+}
+.arc-deck .deck-face .btn{border-radius:.48em;padding:.88em 1.3em;min-height:40px}
+.arc-deck .deck-face .under{gap:.42em}
+.arc-deck .pager{
+  gap:clamp(8px,1.25svh,16px);margin:clamp(7px,2.2svh,28px) 0 0;border:none;padding:0 .3em;
+  display:flex;align-items:center
+}
+.arc-deck .pager>button{
+  height:var(--arrow-size);width:var(--arrow-size);border-radius:50%;display:grid;place-items:center;
+  border:1px solid #def5ff63;background:#e7faff08
+}
+.arc-deck .pager>button svg{width:52%;height:52%}
+.arc-deck .pager>button:hover{background:var(--accent);color:#041018;transform:scale(1.06)}
+.arc-deck .pager>button:active{transform:scale(.94)}
+.arc-deck .deck-steps{display:flex;margin-right:auto;width:44%;align-items:stretch}
+.arc-deck .deck-steps button{
+  flex:1;height:var(--arrow-size);padding:0 3px;width:auto;transition:flex .42s cubic-bezier(.25,.71,.17,1)
+}
+.arc-deck .deck-steps button:hover{transform:none}
+.arc-deck .deck-steps button[aria-current=true]{flex:2.25}
+.arc-deck .deck-steps button span{
+  display:block;background:#eefbff52;width:100%;height:2px;transition:background .28s,box-shadow .28s
+}
+.arc-deck .deck-steps button:hover span{background:white}
+.arc-deck .deck-steps button[aria-current=true] span{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+@media(max-aspect-ratio:11/10){
+  .scene .work.arc-deck{
+    left:50%;right:auto;top:46svh;width:min(90%,67svh);--deck-height:35.6svh;--arrow-size:clamp(34px,5.5svh,52px);
+    transform:translate(-50%,calc((1 - var(--show))*14%))
+  }
+  .arc-deck .deck-face{padding:2.2svh min(4.8vw,3svh);border-radius:2.4svh}
+  .arc-deck .deck-title{height:min(25cqw,30cqh)}
+  .arc-deck .deck-head{font-size:clamp(.64rem,min(3.6cqw,5.1cqh),1.08rem)}
+  .arc-deck .deck-face p{font-size:clamp(.76rem,min(4.8cqw,6.4cqh),1.42rem);line-height:1.28;max-width:none}
+  .arc-deck .deck-tech{gap:.65em;font-size:clamp(.63rem,min(3.65cqw,4.9cqh),1.03rem)}
+  .arc-deck .deck-tech span{gap:.65em}
+  .arc-deck .deck-face .links{font-size:clamp(.74rem,min(4.25cqw,5.65cqh),1.19rem)}
+  .arc-deck .deck-face .btn{padding:.8em 1.15em;min-height:36px}
+  .arc-deck .pager{margin-top:1.25svh}
+}
+@media(max-height:660px) and (max-aspect-ratio:11/10),(max-height:480px) and (min-aspect-ratio:11/10){
+  .arc-deck .deck-title{height:26cqh}
+  .arc-deck .deck-face{padding:min(2.6svh,4vw) min(4vw,3.6svh)}
+  .arc-deck .deck-head,.arc-deck .deck-tech{font-size:max(.59rem, min(3.6cqw,5.6cqh));gap:.54em}
+  .arc-deck .deck-tech span{gap:.54em}
+  .arc-deck .deck-face p{font-size:max(.69rem,min(4.8cqw,6.9cqh));line-height:1.22}
+  .arc-deck .deck-face .links{font-size:max(.7rem,min(4.5cqw,6.7cqh))}
+  .arc-deck .deck-face .btn{min-height:30px;padding:.62em 1em}
+  .arc-deck .deck-face[data-slide="1"] h2{font-size:min(10cqw,12cqh)}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10){
+  .scene .work.arc-deck{--arrow-size:clamp(30px,8.3svh,40px);width:44%;right:3.6%;--deck-height:min(61svh,55vw)}
+  .arc-deck .pager{margin-top:1svh}
+}

@@ -1,0 +1,61 @@
+dialog.arcPanel.jarvisPanel{
+ --inset:clamp(15px,4vw,22px);--edge:clamp(12px,3.2vw,44px);
+ position:fixed;inset:auto var(--edge) calc(var(--chatBase,0px) + var(--edge)) auto;margin:0;
+ width:min(430px,100vw - 2 * var(--edge));max-height:calc(var(--chatHeight,100dvh) - 2 * var(--edge));
+ color:#fff;border-radius:24px;border:1px solid #fff4;
+ background:radial-gradient(ellipse at 0 -40%,#a1213a60,transparent 69%),linear-gradient(147deg,#18131dc7,#090c14ec);
+ box-shadow:0 20px 90px #05020a8c,inset 0 1px #ffffff23,inset 0 -1px #ffffff0b
+}
+/* Keep the dialog itself free of filters and transforms. It also hosts the fixed cursor. */
+dialog.arcPanel.jarvisPanel::before{content:'';position:absolute;inset:0;z-index:-1;
+ pointer-events:none;border-radius:inherit;backdrop-filter:blur(26px) saturate(130%)}
+dialog.arcPanel.jarvisPanel::backdrop{background:#02040b42;backdrop-filter:blur(3px)}
+.jarvisPanel .pane{display:flex;flex-direction:column;max-height:inherit;padding-bottom:var(--inset)}
+.jarvisPanel .bar{background:transparent;margin-bottom:0;padding-block:5px;border:0}
+.jarvisPanel .bar .eyebrow{font:650 1.1rem Instrument,Arial,sans-serif;letter-spacing:.1em;gap:11px}
+.jarvisPanel .bar .eyebrow:before{border-radius:50%;width:7px;height:7px;box-shadow:0 0 11px var(--ice)}
+.jarvisPanel .close{border-radius:50%}
+.jarChat,.jarLog{min-height:0}
+.jarChat{display:flex;flex-direction:column;gap:14px}
+.jarMeta,.jarSignal,.jarMeta span,.jarChat form,.jarPrompts,.jarActions,.jarActions>*{
+ display:flex;align-items:center
+}
+.jarMeta{gap:12px;height:37px;flex-shrink:0}
+.jarMeta span{gap:7px;font:500 .79rem Instrument,Arial,sans-serif;color:#d3c6d1}
+.jarMeta span:not(.jarSignal) i{height:3px;width:3px;border-radius:50%;background:#e498ad}
+.jarMeta button{margin-left:auto;width:36px;height:36px;color:#c5d0d6}
+.jarMeta .jarSignal{gap:2px;filter:drop-shadow(0 0 6px #55edff66)}
+.jarSignal i{display:block;width:2px;background:var(--ice);border-radius:3px;animation:jarWaves .94s ease-in-out infinite alternate}
+@keyframes jarWaves{from{transform:scaleY(.22);opacity:.63}to{transform:scaleY(1)}}
+.jarLog{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#aadfff45 transparent;
+  padding:14px 7px 5px 1px;border-top:1px solid #fff2;max-height:min(43dvh,390px)}
+.jarChat p{font:500 1rem/1.46 Instrument,Arial,sans-serif;letter-spacing:.002em;color:#faf8fb;
+ margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.jarChat p.jarHello{font-size:1.1rem;line-height:1.4}
+.jarChat p.jarQuery{margin:17px 0 12px auto;color:#e8faff;width:fit-content;max-width:88%;background:#66e9ff16;
+ border:1px solid #99e6ff28;border-radius:16px 16px 3px 16px;padding:8px 14px;font-size:.96rem}
+.jarActions{gap:3px 15px;flex-wrap:wrap;margin-top:6px}
+.jarActions>*{gap:3px;min-height:32px;font-size:.91rem;font-weight:600;color:var(--ice)}
+.jarActions>:hover,.jarMeta button:hover{color:#fff}
+.jarPrompts{gap:7px;flex-wrap:wrap}
+.jarPrompts button{font-size:.87rem;line-height:1.3;letter-spacing:.005em;border:1px solid #ffffff36;
+ background:#ffffff07;padding:7px 12px;min-height:36px;border-radius:32px;white-space:nowrap}
+.jarPrompts button:hover{background:#63dbeb16;border-color:var(--ice);color:var(--ice)}
+.jarChat form{border:1px solid #ffffff40;border-radius:16px;background:#04061170;padding:5px;gap:8px}
+.jarChat form:focus-within{border-color:#80f7ffad}
+.jarChat form input{min-width:0;flex:1;cursor:text;padding-left:9px;height:38px;font-size:16px}
+.jarChat form input:focus-visible{outline:none}
+.jarChat form button{width:38px;height:38px;border-radius:12px;background:var(--ice);color:#060f1d}
+.jarChat form button:disabled{background:#fff2;color:#b8c3c7;cursor:default}
+.jarChat form button:hover:enabled{background:white}
+@media(max-width:380px){
+ .jarPrompts{gap:4px}
+ .jarPrompts button{font-size:.79rem;padding:6px 8px}
+ .jarMeta{gap:6px}.jarMeta span{font-size:.72rem}
+}
+@media(max-height:530px){
+ .jarChat{gap:6px}.jarMeta{height:26px}.jarvisPanel .bar{padding-block:0}
+ .jarPrompts button{padding-block:3px;min-height:30px}
+}
+@media(max-height:300px){.jarMeta,.jarPrompts{display:none}}
+@media(prefers-reduced-motion:reduce){.jarSignal i{animation:none}}
