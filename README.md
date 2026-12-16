@@ -1,4 +1,4 @@
-# Aryan Arc V3
+# Aryan Arc M7
 
 A separate React and TypeScript portfolio with a scroll-driven Three.js reactor. The personal site on GitHub Pages stays independent.
 
