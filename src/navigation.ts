@@ -75,7 +75,7 @@ function visit(id:string,push=true,animated=true){
    curtain.getAnimations({subtree:true}).forEach(a=>a.cancel())
  }
 }
-export const navigate=(id:string)=>visit(id)
+export const navigate=(id:string,animated=true)=>visit(id,true,animated)
 export function installNavigation(){
  document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button||e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||!(e.target instanceof Element))return

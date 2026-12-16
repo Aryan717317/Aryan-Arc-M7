@@ -3,12 +3,11 @@
 :root{--red:#f30930;--paper:#fffaf5}
 .scene{--shade:0;background:#030112}
 .crimson{background:radial-gradient(ellipse at 49% 43%,#d0080b 0,#890307 47%,#5a0007 68%,#410006);opacity:calc(1 - var(--shade))}
-.photo{will-change:transform}
+.photo,.reactor{top:0;left:0;transform-origin:0 0;will-change:transform}
 .photo .portrait{display:block;mask-image:linear-gradient(90deg,transparent,#000 13% 87%,transparent),linear-gradient(transparent,#000 2.5% 94%,transparent);mask-composite:intersect}
 .scene:before{background:radial-gradient(ellipse at 52% 44%,transparent 46%,#1300083d 98%),linear-gradient(0deg,#04020bbb,transparent 23%);opacity:calc(1 - var(--blue))}
 .photo:after{content:'';position:absolute;inset:0;opacity:var(--shade);background:linear-gradient(to bottom,#000317ba,#00041851 54%,#01030940 65%,#01010aca 89%),radial-gradient(ellipse at center,#29066111,transparent 53%);mask-image:linear-gradient(90deg,transparent,black 20% 80%,transparent)}
-.photo .portrait{filter:saturate(calc(1 - var(--shade)*.34)) hue-rotate(calc(var(--shade)*-14deg))}
-.grain{opacity:.25}
+.grain{opacity:.08;mix-blend-mode:normal}
 .lettering,.wash{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .wash{mix-blend-mode:color;opacity:calc(var(--intro)*.86)}
 .lettering{z-index:6}

@@ -9,6 +9,10 @@
  .eyebrow{font-size:.86rem}
 }
 @media(max-aspect-ratio:11/10){
+ .featuredProof{left:6vw;top:46svh;bottom:auto;width:88vw;gap:7px}
+ .featuredProof button{padding:8px 9px}
+ .featuredProof strong{font-size:.76rem}
+ .featuredProof small{display:none}
  .intro{top:auto;bottom:11svh;left:6vw;transform:translateY(calc(12% * var(--focus)))}
  .scene:before{background:linear-gradient(0deg,#030309 2%,#05050cfa 29%,#07040a77 41%,transparent 46%),linear-gradient(#0007,transparent 18%)}
  .photo .portrait{mask-image:linear-gradient(transparent,#000 5% 85%,transparent)}
@@ -47,6 +51,7 @@
  .tags button{font-size:.86rem}
 }
 @media(max-height:710px) and (max-aspect-ratio:11/10){
+ .featuredProof{top:43svh}
  .scene .intro h1{font-size:min(17vw,8.7svh)}
  .work{top:48%}
  .pager{margin-top:6px}

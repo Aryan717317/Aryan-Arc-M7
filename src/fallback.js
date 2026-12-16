@@ -1,11 +1,13 @@
-// Original multi-layer power core. Static components are rendered once at high DPI.
+// Compose the core from sprites rasterized once at the canvas resolution.
 export function makeReactor(canvas) {
+  const size=512,center=size/2,scale=size/400;
+  canvas.width=canvas.height=size;
   const tau = Math.PI*2, c=canvas.getContext('2d');
   let g;
   function layer(draw){
     const surface=document.createElement('canvas');
-    surface.width=surface.height=800;
-    g=surface.getContext('2d');g.translate(400,400);g.scale(2,2);draw();
+    surface.width=surface.height=size;
+    g=surface.getContext('2d');g.translate(center,center);g.scale(scale,scale);draw();
     return surface;
   }
   function circle(r,fill,stroke,width=1){
@@ -76,7 +78,7 @@ export function makeReactor(canvas) {
   });
   function stamp(surface,angle=0,scale=1,alpha=1){
     c.save();c.rotate(angle);c.scale(scale,scale);c.globalAlpha=alpha;
-    c.drawImage(surface,-400,-400);c.restore()
+    c.drawImage(surface,-center,-center);c.restore()
   }
   let last=0,boost=0,progress=0,active=false,frame=0;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -88,11 +90,11 @@ export function makeReactor(canvas) {
       const t=reduce.matches?0:time*.001;
       const pulse=Math.max(0,1-(time-boost)/1050)*(boost?1:0);
       const light=Math.min(1,Math.max(0,progress*3-1.65));
-      c.setTransform(1,0,0,1,400,400);c.clearRect(-400,-400,800,800);
+      c.setTransform(1,0,0,1,center,center);c.clearRect(-center,-center,size,size);
       stamp(body,progress*1.1);stamp(lamps,0,1,light);
       for(let i=0;i<10;i++){
         const f=Math.min(1,Math.max(0,progress*2.5-.08*i));
-        c.save();c.rotate(i*tau/10+(1-f)*1.1);c.translate(0,-50*(1-f));stamp(coil,0,1,f);c.restore()
+        c.save();c.rotate(i*tau/10+(1-f)*1.1);c.translate(0,-50*scale*(1-f));stamp(coil,0,1,f);c.restore()
       }
       stamp(rotor,t*.38+progress*3-pulse*2);
       stamp(plasma,0,1+.025*Math.sin(3*t)+.22*pulse,light);

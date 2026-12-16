@@ -56,6 +56,12 @@ function Grid(){
  {Array.from({length:12},(_,i)=><path d={i%3?'M0 -273v-16':'M0 -300v72M-18 -281h36'} transform={'rotate('+i*30+')'} key={i}/>)}
  <path strokeWidth="14" opacity=".25" strokeDasharray="1 4" d="M -264 0 a264 264 0 0 1 528 0"/></svg>
 }
+function FeaturedProof({open}:{open:(index:number)=>void}){
+ return <aside className="featuredProof" aria-label="Featured projects">
+  <button onClick={()=>open(0)}><span>ATLAS</span><strong>Cited answers from papers, PDFs and videos</strong></button>
+  <button onClick={()=>open(2)}><span>FORESIGHT</span><strong>Detects anomalies and triggers recovery</strong></button>
+ </aside>
+}
 function Portfolio(){
  const [panel,setPanel]=useState<Panel>(null),[section,setSection]=useState(0),[index,setIndex]=useState(0)
  const [sound,setSound]=useState(false),[pet,setPet]=useState(true),[pulse,setPulse]=useState(false)
@@ -114,6 +120,7 @@ function Portfolio(){
  <h1 aria-label="I build what I imagine."><span>I BUILD</span> <span>WHAT I</span> <span>IMAGINE.</span></h1>
  <div className="heroActions"><a className="btn" href="#work">View work <BriefcaseBusiness/></a><a className="under" href="#contact">Contact <ArrowUpRight/></a></div>
  </div>
+ <FeaturedProof open={i=>{change(i);navigate('work',false)}}/>
  <canvas className="lettering" aria-hidden="true"/>
  <div className="gridCore"><Grid/><svg className="leaders" viewBox="0 0 600 600" fill="none" stroke="currentColor" strokeWidth=".8"><path d="M185 132l92-89h180l25 23h30M144 420l108 103h224l34-34h32M67 246l-38-42H0"/><circle cx="512" cy="66" r="3"/><circle cx="542" cy="489" r="3"/></svg></div>
  <button className="reactor" id="core" aria-label="Pulse reactor. Drag to rotate." title="Tap to pulse · Drag to rotate"><canvas/></button>

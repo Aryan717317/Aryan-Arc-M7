@@ -109,9 +109,10 @@ function makeStreams(scene,lens,spot) {
 
 // Orthographic stage. One unit is the housing radius. Axial offsets are in local z.
 export function createCore(canvas) {
- const gl = canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'})
+ const compact=matchMedia('(pointer: coarse)').matches
+ const gl = canvas.getContext('webgl2',{antialias:!compact,alpha:true,powerPreference:'low-power'})
  if (!gl) return null
- const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
+ const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:!compact})
  const scene=new T.Scene(), cam=new T.OrthographicCamera(-2,2,2,-2,.01,22)
  cam.position.z=8
  const rig=new T.Group(); scene.add(rig)
@@ -209,7 +210,8 @@ export function createCore(canvas) {
  layers.forEach(({group})=>merge(group))
  let resolution=0
  return function paint(t,open,rx,ry,twist,pulse,pixels){
-  const px=pixels<280?480:pixels<470?800:1180
+  // The viewport still sizes the element. Cap only the internal pixel count.
+  const px=compact?480:pixels<280?480:768
   if(resolution!==px){renderer.setSize(px,px,false);resolution=px}
   rig.rotation.set(rx+.112*open,ry+1.08*open,twist,'YXZ')
   rig.position.x=.034*open

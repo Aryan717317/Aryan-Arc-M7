@@ -49,6 +49,14 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 h1{font-size:min(10.44vw,18.2svh);line-height:.97;margin:.16em 0 .21em}
 h1 span{display:block;width:max-content}h1 span:last-child{color:transparent;-webkit-text-stroke:clamp(1.4px,.145vw,3.2px) var(--paper)}
 .heroActions,.links{gap:2em}
+.featuredProof{position:absolute;z-index:7;left:5.6vw;bottom:12svh;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(48vw,590px);opacity:var(--intro)}
+.featuredProof[inert]{pointer-events:none}
+.featuredProof button{text-align:left;padding:12px 15px;border-left:2px solid var(--ice);background:linear-gradient(105deg,#09151df2,#08090cec);transition:background .2s,transform .2s}
+.featuredProof button:hover{background:#10242beF;transform:translateY(-3px)}
+.featuredProof span,.featuredProof strong,.featuredProof small{display:block}
+.featuredProof span{font:600 .68rem var(--mono);letter-spacing:.16em;color:var(--ice)}
+.featuredProof strong{font-size:clamp(.83rem,1vw,1.05rem);line-height:1.25;margin:4px 0}
+.featuredProof small{font-size:clamp(.67rem,.74vw,.8rem);color:#c6c9cd}
 .btn{background:var(--accent);padding:.59em 1.25em;font-weight:700;min-height:42px;justify-content:center}
 .btn:hover{background:white;color:black;transform:translateY(-3px)}
 .under{border-bottom:1px solid #fff9;padding:.3em 0}.btn,.under{gap:.65em}

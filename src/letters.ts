@@ -6,7 +6,10 @@ function smooth(a:number,b:number,v:number){
   return t*t*(3-2*t)
 }
 type Trace={x:number,y:number,at:number}
-type Grain={x:number,y:number,a:number,r:number,slot:number,delay:number,u:number,v:number,size:number}
+type Grain={x:number,y:number,a:number,r:number,slot:number,delay:number,u:number,v:number,size:number,cos:number,sin:number}
+
+const opacityLevels=8
+const ringLines=[[1,.8,1,6],[.935,1.2,36,9],[.59,.75,18,3],[.42,2,4,2],[.26,.9,24,2]]
 
 // Paint the paths and headline once at display resolution. Sample the same alpha
 // mask into a stable point cloud so reversing the scroll restores every stroke.
@@ -36,7 +39,8 @@ export function startLetters(scene:HTMLElement){
     layer.hidden=wash.hidden=disabled
     if(off)return
     seed=92
-    s=Math.max(1,Math.min(2,Math.max(devicePixelRatio,1.6),Math.sqrt(4300000/(w*h))))
+    // The animated layer doesn't need a full high DPI framebuffer.
+    s=Math.min(devicePixelRatio,1.25,Math.sqrt(1450000/(w*h)))
     plate.width=layer.width=Math.round(w*s)
     plate.height=layer.height=Math.round(h*s)
     wash.width=Math.ceil(w/3);wash.height=Math.ceil(h/3)
@@ -94,7 +98,7 @@ export function startLetters(scene:HTMLElement){
       if(cols<=0||rows<=0)continue
       const pixels=type.getImageData(l,t,cols,rows).data
       // Jittered sampling removes visible lattices when the letters separate.
-      const step=Math.max(.8,Math.min(3.6,Math.min(w,h)/478))*s
+      const step=(mobile?2.35:Math.max(2.65,Math.min(w,h)/345))*s
       for(let j=0;j<rows;j+=step)for(let k=0;k<cols;k+=step){
         const px=Math.floor(k+random()*step),py=Math.floor(j+random()*step)
         if(px>=cols||py>=rows)continue
@@ -105,8 +109,14 @@ export function startLetters(scene:HTMLElement){
         let slot=ring<.3?.93:ring<.49?.57:ring<.63?.33:ring<.86?.64+random()*.24:random()*.2
         const angle=ring>=.63&&ring<.86?Math.round(a*10/tau)*tau/10+(random()-.5)*.25:a
         slot+=(random()-.5)*.023
-        points.push({x:(l+px)/s,y:(t+py)/s,a:angle,r,slot,delay:random()*.48+.52*(1-y/h),u:random()-.5,v:random()-.5,size:.55+random()*.78})
+        points.push({x:(l+px)/s,y:(t+py)/s,a:angle,r,slot,delay:random()*.48+.52*(1-y/h),u:random()-.5,v:random()-.5,size:.65+random()*.95,cos:Math.cos(angle),sin:Math.sin(angle)})
       }
+    }
+    const limit=mobile?1400:2600
+    if(points.length>limit){
+      const stride=points.length/limit
+      for(let i=0;i<limit;i++)points[i]=points[Math.floor(i*stride)]
+      points.length=limit
     }
     if(points.length)heading.classList.add('inkReady')
     redraw=true
@@ -131,20 +141,24 @@ export function startLetters(scene:HTMLElement){
   function draw(now:number,progress:number,cx:number,cy:number,diam:number,dirty:boolean){
     inside=progress<.07
     if(disabled||!points.length)return
-    if(progress>=.83){
-      if(painted){ink.clearRect(0,0,w,h);violet.clearRect(0,0,w,h);painted=false;leave();trace.length=0}
+    if(progress>=.8){
+      if(painted){layer.hidden=wash.hidden=true;painted=false;leave();trace.length=0}
       return
     }
     if(!dirty&&!redraw&&painted){
-      if(!trace.length&&progress<.01&&(!mouse||!hoverActive))return
-      if(now-last<15)return
+      if(!trace.length&&progress<=.24&&(!mouse||!hoverActive))return
     }
+    if(!dirty&&painted&&!redraw&&now-last<30)return
+    layer.hidden=false
     last=now;redraw=false;painted=true;hoverActive=false
-    ink.clearRect(0,0,w,h);violet.clearRect(0,0,w,h)
+    ink.clearRect(0,0,w,h)
     if(!inside)mouse=undefined
     while(trace.length&&now-trace[0].at>610)trace.shift()
     const field=trace.map(p=>({x:p.x,y:p.y,k:1-smooth(45,610,now-p.at)}))
     if(mouse)field.push({x:mouse.x,y:mouse.y,k:1})
+    const glow=field.length>0&&inside&&document.documentElement.classList.contains('arc-mouse')
+    wash.hidden=!glow
+    if(glow)violet.clearRect(0,0,w,h)
     const lift=smooth(.013,.115,progress),dye=smooth(.095,.4,progress)
     const forge=smooth(.36,.625,progress)
     const radius=diam*.49*(1.24-.24*forge)
@@ -159,7 +173,7 @@ export function startLetters(scene:HTMLElement){
         const cut=ink.createRadialGradient(q.x,q.y,0,q.x,q.y,b)
         cut.addColorStop(0,'black');cut.addColorStop(.58,'black');cut.addColorStop(1,'transparent')
         ink.fillStyle=cut;ink.fillRect(q.x-b,q.y-b,b*2,b*2)
-        if(q===field[field.length-1]&&document.documentElement.classList.contains('arc-mouse')){
+        if(glow&&q===field[field.length-1]){
           const grad=violet.createRadialGradient(q.x,q.y,0,q.x,q.y,b*1.08)
           grad.addColorStop(0,'#60faff5a');grad.addColorStop(.43,'#6b73ff2a');grad.addColorStop(1,'#2e00bb00')
           violet.fillStyle=grad;violet.fillRect(q.x-b*1.1,q.y-b*1.1,b*2.2,b*2.2)
@@ -181,7 +195,7 @@ export function startLetters(scene:HTMLElement){
       ink.globalAlpha=alpha*smooth(.295,.47,progress)
       ink.rotate(now*.00031)
       ink.strokeStyle='#7afaff'
-      for(const [factor,line,mark,space] of [[1,.8,1,6],[.935,1.2,36,9],[.59,.75,18,3],[.42,2,4,2],[.26,.9,24,2]]){
+      for(const [factor,line,mark,space] of ringLines){
         ink.rotate(-now*.00018)
         ink.lineWidth=line
         ink.setLineDash([mark,space])
@@ -194,6 +208,9 @@ export function startLetters(scene:HTMLElement){
     ink.fillStyle=dye>.58?beam:'#fff6de'
     const base=Math.max(.77,Math.min(1.72,h/666))
     const swirl=now*.00039
+    // Group the grains by opacity so the canvas rasterizes a few paths
+    // instead of compositing a separate draw call for every spark.
+    const paths=Array.from({length:opacityLevels},()=>new Path2D())
     for(const p of points){
       let x=p.x,y=p.y,bump=0
       if(field.length&&lift<1){
@@ -219,25 +236,31 @@ export function startLetters(scene:HTMLElement){
         const fly=smooth(.012+.155*p.delay,.34+.146*p.delay,progress)
         jet=4*fly*(1-fly)
         const hand=p.x<w*.5?-1:1
-        const angle=p.a+(1-fly)*hand*2.4+(1-forge)*.35*Math.sin(swirl+p.r*2)
+        const settled=fly===1&&forge===1
+        const angle=settled?p.a:p.a+(1-fly)*hand*2.4+(1-forge)*.35*Math.sin(swirl+p.r*2)
         const band=p.slot>.8?1:p.slot>.4?.64:.3
         const radiusAtTime=radius*(band+(p.slot-band)*forge+p.u*.17*(1-forge))
-        const tx=cx+Math.cos(angle)*radiusAtTime,ty=cy+Math.sin(angle)*radiusAtTime
+        const tx=cx+(settled?p.cos:Math.cos(angle))*radiusAtTime
+        const ty=cy+(settled?p.sin:Math.sin(angle))*radiusAtTime
         const dx=tx-x,dy=ty-y
         const bend=(Math.floor(p.r*3)-1)*.18+.18
         x+=fly*dx+jet*(hand*dy*bend+p.u*h*.067)
         y+=fly*dy+jet*(-hand*dx*bend+p.v*h*.071)
         x+=lift*(1-fly)*p.u*12;y+=lift*(1-fly)*p.v*12
       }
-      ink.globalAlpha=alpha*Math.max(lift,bump)*(.75+p.v*.47)*(1-.32*jet)
+      const brightness=Math.max(lift,bump)*(.75+p.v*.47)*(1-.32*jet)
       const d=p.size*base*(1+.12*dye+.14*bump)
-      ink.fillRect(x,y,d,d)
+      paths[Math.min(opacityLevels-1,Math.floor(brightness*opacityLevels))].rect(x,y,d,d)
       if((jet>.04||bump>.08)&&p.r>.93){
-        ink.globalAlpha*=.31
-        ink.fillRect(x-d,y-d,d*3,d*3)
-        ink.fillRect(x-2*d,y,d*5,.72)
+        const halo=paths[Math.floor(brightness*.31*opacityLevels)]
+        halo.rect(x-d,y-d,d*3,d*3)
+        halo.rect(x-2*d,y,d*5,.72)
       }
     }
+    paths.forEach((path,i)=>{
+      ink.globalAlpha=alpha*(i+.5)/opacityLevels
+      ink.fill(path)
+    })
     ink.globalAlpha=1
   }
   return {measure,draw}
